@@ -1,0 +1,85 @@
+    
+    body { 
+        background-color: #FFFFFF; 
+        font-family: 'Roboto', sans-serif; 
+    }
+
+    .navbar-faetec { 
+        background: linear-gradient(to right, #007BFF, #003366) !important; 
+    }
+
+    .hero { 
+        background: linear-gradient(135deg, #007BFF 0%, #003366 100%); 
+        color: #FFFFFF; 
+        padding: 4rem 2rem; 
+        text-align: center; 
+    }
+
+    .hero-titulo { 
+        font-size: 2.5rem; 
+        font-weight: 700; 
+        margin-bottom: 1rem; 
+    }
+
+    .hero-subtitulo { 
+        font-size: 1.2rem; 
+        opacity: 0.9; 
+        margin-bottom: 2rem; 
+    }
+
+    .btn-hero { 
+        background-color: #FFFFFF;
+        color: #003366; 
+        border: none; 
+        padding: 0.75rem 2rem; 
+        border-radius: 0.5rem; 
+        font-weight: 600; cursor: pointer; 
+        transition: all 0.3s ease; display: inline-flex; 
+        align-items: center; gap: 0.5rem; 
+        margin-right: 1rem; 
+        text-decoration: none; 
+    }
+
+    .btn-hero:hover {
+        background-color: #F5F5F5; 
+    }
+
+    .secao { 
+        padding: 3rem 2rem; 
+    }
+
+    .card-info { 
+        background-color: #FFFFFF; 
+        border-radius: 0.75rem; 
+        padding: 2rem; 
+        margin-bottom: 1.5rem; 
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); 
+        text-align: center; 
+    }
+
+    .card-info-icone { 
+        font-size: 2.5rem; 
+        color: #007BFF; 
+        margin-bottom: 1rem; 
+    }
+
+    .card-info-titulo { 
+        color: #003366; 
+        font-weight: 700; 
+        margin-bottom: 0.5rem; 
+    }
+
+    .card-info-texto { 
+        color: #666666; 
+        font-size: 0.9rem; 
+    }
+
+    .footer-faetec { 
+        background: linear-gradient(to right, #007BFF, #003366); 
+        color: #FFFFFF; 
+        padding: 2rem; 
+        text-align: center; 
+        margin-top: 2rem; 
+    }
+
+    @media (max-width: 768px) { .hero-titulo { font-size: 1.8rem; } }

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Permissões - Sistema Bibliotecário FAETEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <style>
+        body { background-color: #F5F5F5; font-family: 'Roboto', sans-serif; }
+        .navbar-faetec { background: linear-gradient(to right, #007BFF, #003366) !important; }
+        .sidebar-faetec { background-color: #FFFFFF; border-right: 1px solid #E9ECEF; min-height: calc(100vh - 70px); padding: 2rem 0; position: sticky; top: 70px; }
+        .sidebar-item { padding: 1rem 1.5rem; color: #333333; text-decoration: none; display: flex; align-items: center; gap: 1rem; transition: all 0.3s ease; border-left: 4px solid transparent; font-weight: 500; }
+        .sidebar-item:hover { background-color: #F5F5F5; border-left-color: #007BFF; color: #003366; }
+        .sidebar-item.active { background-color: #F5F5F5; border-left-color: #003366; color: #003366; }
+        .main-content { padding: 2rem; }
+        .card-section { background-color: #FFFFFF; border-radius: 0.75rem; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); }
+        .permissao-card { background-color: #F5F5F5; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 1.5rem; border-left: 4px solid #007BFF; }
+        .permissao-titulo { color: #003366; font-weight: 700; margin-bottom: 1rem; }
+        .permissao-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+        .permissao-item input[type="checkbox"] { width: 20px; height: 20px; cursor: pointer; accent-color: #003366; }
+        .permissao-label { color: #333333; font-weight: 500; margin: 0; cursor: pointer; }
+        .btn-salvar { background-color: #003366; color: #FFFFFF; border: none; padding: 0.75rem 2rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-salvar:hover { background-color: #007BFF; }
+        @media (max-width: 768px) { .sidebar-faetec { display: none; } .main-content { padding: 1rem; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-faetec">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#" style="font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="bi bi-shield-lock"></i> FAETEC Biblioteca - Controle de Permissões
+            </a>
+            <button class="navbar-toggler" type="button" id="sidebarToggle" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="ms-auto" style="display: flex; align-items: center; gap: 1rem; color: #FFFFFF;">
+                <img src="https://via.placeholder.com/40/003366/FFFFFF?text=ADM" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #FFFFFF;">
+                <span>Administrador</span>
+                <a href="../publico-home.html" class="nav-link" style="margin: 0; color: #FFFFFF;"><i class="bi bi-box-arrow-right"></i></a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-fluid" style="display: flex;">
+        <aside class="sidebar-faetec col-lg-2" id="sidebar">
+            <a href="admin-usuarios.html" class="sidebar-item"><i class="bi bi-house-fill"></i> <span>Dashboard</span></a>
+            <a href="admin-profissionais.html" class="sidebar-item"><i class="bi bi-people"></i> <span>Usuários</span></a>
+            <a href="admin-profissionais.html" class="sidebar-item"><i class="bi bi-person-badge"></i> <span>Profissionais</span></a>
+            <a href="admin-relatorios.html" class="sidebar-item"><i class="bi bi-graph-up"></i> <span>Relatórios</span></a>
+            <a href="admin-logs.html" class="sidebar-item"><i class="bi bi-clock-history"></i> <span>Logs</span></a>
+        </aside>
+        
+        <main class="main-content col-lg-10">
+            <h2 style="color: #003366; margin-bottom: 2rem; font-weight: 700;">
+                <i class="bi bi-shield-lock"></i> Controle de Permissões por Tipo de Usuário
+            </h2>
+            
+            <!-- Administrador -->
+            <div class="card-section">
+                <h3 class="permissao-titulo"><i class="bi bi-crown"></i> Administrador</h3>
+                
+                <div class="permissao-item">
+                    <input type="checkbox" id="admin_usuarios" checked>
+                    <label for="admin_usuarios" class="permissao-label">Gerenciar Usuários</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="admin_materiais" checked>
+                    <label for="admin_materiais" class="permissao-label">Gerenciar Materiais</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="admin_relatorios" checked>
+                    <label for="admin_relatorios" class="permissao-label">Acessar Relatórios</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="admin_logs" checked>
+                    <label for="admin_logs" class="permissao-label">Visualizar Logs</label>
+                </div>
+            </div>
+            
+            <!-- Bibliotecário -->
+            <div class="card-section">
+                <h3 class="permissao-titulo"><i class="bi bi-book"></i> Bibliotecário</h3>
+                
+                <div class="permissao-item">
+                    <input type="checkbox" id="bib_materiais" checked>
+                    <label for="bib_materiais" class="permissao-label">Gerenciar Materiais</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="bib_exemplares" checked>
+                    <label for="bib_exemplares" class="permissao-label">Gerenciar Exemplares</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="bib_reservas" checked>
+                    <label for="bib_reservas" class="permissao-label">Gerenciar Reservas</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="bib_anuncios" checked>
+                    <label for="bib_anuncios" class="permissao-label">Criar Anúncios</label>
+                </div>
+            </div>
+            
+            <!-- Professor -->
+            <div class="card-section">
+                <h3 class="permissao-titulo"><i class="bi bi-person-workspace"></i> Professor</h3>
+                
+                <div class="permissao-item">
+                    <input type="checkbox" id="prof_acervo" checked>
+                    <label for="prof_acervo" class="permissao-label">Consultar Acervo</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="prof_reservar" checked>
+                    <label for="prof_reservar" class="permissao-label">Fazer Reservas</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="prof_download" checked>
+                    <label for="prof_download" class="permissao-label">Baixar Materiais</label>
+                </div>
+            </div>
+            
+            <!-- Aluno -->
+            <div class="card-section">
+                <h3 class="permissao-titulo"><i class="bi bi-person-fill"></i> Aluno</h3>
+                
+                <div class="permissao-item">
+                    <input type="checkbox" id="aluno_acervo" checked>
+                    <label for="aluno_acervo" class="permissao-label">Consultar Acervo</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="aluno_reservar" checked>
+                    <label for="aluno_reservar" class="permissao-label">Fazer Reservas</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="aluno_download" checked>
+                    <label for="aluno_download" class="permissao-label">Baixar Materiais</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="aluno_favoritos" checked>
+                    <label for="aluno_favoritos" class="permissao-label">Gerenciar Favoritos</label>
+                </div>
+            </div>
+            
+            <button class="btn-salvar" onclick="alert('Permissões atualizadas com sucesso!')">
+                <i class="bi bi-check-circle"></i> Salvar Alterações
+            </button>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('show');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+    body {
+        font-family: "Poppins", sans-serif;
+        background-color: #F5F7FA;
+        margin: 0;
+    }
+
+    /* NAVBAR */
+    .navbar-usuario {
+        background: linear-gradient(to right, #0099DA, #005BAC, #0066B3);
+        padding: 0.75rem 1rem;
+    }
+    .navbar-brand {
+        font-weight: 700;
+        font-size: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .navbar-brand i {
+        font-size: 1.5rem;
+    }
+    .navbar-usuario .user-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        color: #fff;
+    }
+    .navbar-usuario img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+    }
+
+    /* SIDEBAR */
+    .sidebar-usuario {
+        width: 250px;
+        background-color: #fff;
+        border-right: 1px solid #E9ECEF;
+        height: 100vh;
+        padding-top: 1rem;
+        position: fixed;
+    }
+    .sidebar-section-title {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #005BAC;
+        padding: 1rem 1.5rem 0.5rem;
+    }
+    .sidebar-divider {
+        height: 1px;
+        background-color: #E9ECEF;
+        margin: 0.5rem 0;
+    }
+    .sidebar-usuario-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 1.5rem;
+        color: #212529;
+        text-decoration: none;
+        border-left: 4px solid transparent;
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+    .sidebar-usuario-item:hover {
+        background-color: #F8F9FA;
+        border-left-color: #0099DA;
+        color: #005BAC;
+    }
+    .sidebar-usuario-item.active {
+        background-color: #F8F9FA;
+        border-left-color: #005BAC;
+        color: #005BAC;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+        margin-left: 250px;
+        padding: 2rem;
+    }
+
+    .favorito-card {
+        background-color: #fff;
+        border-radius: 1rem;
+        padding: 2rem;
+        box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.075);
+    }
+    .favorito-item {
+        display: flex;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        border-bottom: 1px solid #E9ECEF;
+        align-items: center;
+    }
+    .favorito-item:last-child {
+        border-bottom: none;
+    }
+    .favorito-capa {
+        width: 80px;
+        height: 120px;
+        background: linear-gradient(135deg, #0099DA 0%, #005BAC 100%);
+        border-radius: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        font-size: 2rem;
+        flex-shrink: 0;
+    }
+    .favorito-info {
+        flex-grow: 1;
+    }
+    .favorito-titulo {
+        font-weight: 600;
+        color: #005BAC;
+        margin-bottom: 0.25rem;
+    }
+    .favorito-autor {
+        color: #6C757D;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    .favorito-categoria {
+        display: inline-block;
+        background-color: #E9F6FF;
+        color: #005BAC;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.8rem;
+        font-weight: 600;
+    }
+    .favorito-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+    .btn-favorito-acao {
+        background-color: #005BAC;
+        color: #FFFFFF;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+    }
+    .btn-favorito-acao:hover {
+        background-color: #007BFF;
+    }
+    .btn-favorito-remover {
+        background-color: transparent;
+        color: #DC3545;
+        border: 2px solid #DC3545;
+    }
+    .btn-favorito-remover:hover {
+        background-color: #DC3545;
+        color: #FFFFFF;
+    }
+
+    @media (max-width: 768px) {
+        .sidebar-usuario {
+            display: none;
+        }
+        .main-content {
+            margin-left: 0;
+            padding: 1rem;
+        }
+        .favorito-item {
+            flex-direction: column;
+        }
+    }

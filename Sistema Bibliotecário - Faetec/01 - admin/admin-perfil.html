@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca FAETEC</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="admin-perfil.css">
+
+    <style>
+        body {
+            background-color: #F8F9FA;
+        }
+
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background-color: #FFFFFF;
+            border-right: 1px solid #E9ECEF;
+        }
+
+        .admin-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 2rem;
+        }
+
+        .admin-page-header h1 {
+            color: #003366;
+            font-weight: 700;
+        }
+
+        .admin-card {
+            background-color: #FFFFFF;
+            border-radius: 0.75rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+
+        .perfil-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .perfil-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007DC5, #003366);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 3rem;
+        }
+
+        .perfil-info h2 {
+            color: #003366;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .perfil-info p {
+            color: #666666;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333333;
+        }
+
+        .form-control {
+            border: 2px solid #E9ECEF;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #007DC5;
+            box-shadow: 0 0 0 0.2rem rgba(0, 125, 197, 0.1);
+        }
+
+        .btn-editar {
+            background-color: #007DC5;
+            color: #FFFFFF;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-editar:hover {
+            background-color: #005A99;
+        }
+
+        .permissao-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .permissao-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #003366;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                display: none;
+            }
+
+            .admin-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+
+            .perfil-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark admin-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand admin-navbar-brand" href="admin-dashboard.html">
+                <i class="bi bi-shield-lock-fill"></i>
+                FAETEC Admin
+            </a>
+            <button class="navbar-toggler" type="button" id="sidebarToggle" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="ms-auto">
+                <div style="display: flex; align-items: center; gap: 1rem; color: #FFFFFF;">
+                    <img src="https://via.placeholder.com/40/007DC5/FFFFFF?text=AD" alt="Avatar" class="admin-user-avatar">
+                    <span>Administrador</span>
+                    <a href="../index.html" class="nav-link" style="margin: 0; color: #FFFFFF;">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Estrutura Principal -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="sidebar">
+            <ul class="admin-sidebar-nav">
+                <li class="admin-sidebar-section-title">Painel Admin</li>
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-dashboard.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li class="admin-sidebar-divider"></li>
+                <li class="admin-sidebar-section-title">Gerenciamento</li>
+
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-usuarios.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-people-fill"></i>
+                        <span>Usuários</span>
+                    </a>
+                </li>
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-profissionais.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-briefcase-fill"></i>
+                        <span>Profissionais</span>
+                    </a>
+                </li>
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-relatorios.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-bar-chart-fill"></i>
+                        <span>Relatórios</span>
+                    </a>
+                </li>
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-logs.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-clock-history"></i>
+                        <span>Logs de Acesso</span>
+                    </a>
+                </li>
+
+                <li class="admin-sidebar-divider"></li>
+                <li class="admin-sidebar-section-title">Sistema</li>
+
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-perfil.html" class="admin-sidebar-nav-link active">
+                        <i class="bi bi-person-fill"></i>
+                        <span>Perfil</span>
+                    </a>
+                </li>
+                <li class="admin-sidebar-nav-item">
+                    <a href="../index.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Sair</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Conteúdo Principal -->
+        <main class="admin-content">
+            <div class="admin-page-header">
+                <h1><i class="bi bi-person-circle"></i> Meu Perfil</h1>
+                <p>Gerencie suas informações pessoais e permissões administrativas</p>
+            </div>
+
+            <!-- Card Perfil -->
+            <div class="admin-card">
+                <div class="perfil-header">
+                    <div class="perfil-avatar"><i class="bi bi-person-fill"></i></div>
+                    <div class="perfil-info">
+                        <h2>Carlos Mendes</h2>
+                        <p><i class="bi bi-envelope"></i> carlos.mendes@faetec.rj.gov.br</p>
+                        <p><i class="bi bi-briefcase"></i> Administrador do Sistema</p>
+                        <p><i class="bi bi-calendar"></i> Membro desde 15/03/2023</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Informações Pessoais -->
+            <div class="admin-card">
+                <div class="admin-section-title">
+                    <i class="bi bi-person-badge-fill"></i> Informações Pessoais
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Nome Completo</label>
+                        <input type="text" class="form-control" value="Carlos Mendes" disabled>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">CPF</label>
+                        <input type="text" class="form-control" value="123.456.789-00" disabled>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">E-mail Institucional</label>
+                        <input type="email" class="form-control" value="carlos.mendes@faetec.rj.gov.br" disabled>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Telefone</label>
+                        <input type="tel" class="form-control" value="(24) 3345-1234" disabled>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Permissões -->
+            <div class="admin-card">
+                <div class="admin-section-title">
+                    <i class="bi bi-shield-check"></i> Permissões
+                </div>
+
+                <div class="permissao-item">
+                    <input type="checkbox" id="perm1" checked disabled>
+                    <label for="perm1">Gerenciar Usuários</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="perm2" checked disabled>
+                    <label for="perm2">Gerenciar Materiais</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="perm3" checked disabled>
+                    <label for="perm3">Acessar Relatórios</label>
+                </div>
+                <div class="permissao-item">
+                    <input type="checkbox" id="perm4" checked disabled>
+                    <label for="perm4">Visualizar Logs</label>
+                </div>
+            </div>
+
+            <button class="btn-editar" onclick="alert('Modo de edição ativado')">
+                <i class="bi bi-pencil"></i> Editar Perfil
+            </button>
+        </main>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Toggle Sidebar
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('show');
+        });
+    </script>
+</body>
+</html>

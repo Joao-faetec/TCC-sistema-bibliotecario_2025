@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca FAETEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="usuario-home.css">
+    <style>
+        
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar navbar-expand-lg navbar-dark" 
+         style="background: linear-gradient(135deg, #0099DA 0%, #005BAC 50%, #0066B3 100%); box-shadow: 0 2px 10px rgba(0,0,0,0.08); padding: 1rem 1.5rem;">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <!-- Links à esquerda -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link text-white fw-medium" href="usuario-dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link text-white fw-medium" href="#">Catálogo</a></li>
+                    <li class="nav-item"><a class="nav-link text-white fw-medium" href="usuario-eventos-novidades.html">Eventos</a></li>
+                </ul>
+
+                <!-- Menu do usuário -->
+                <div class="user-menu" style="display:flex;align-items:center;gap:1rem;color:#FFFFFF;">
+                    <img src="https://via.placeholder.com/40/005BAC/FFFFFF?text=USR" 
+                         alt="Avatar" 
+                         style="border-radius:50%;width:40px;height:40px;object-fit:cover;border:2px solid #FFFFFF;">
+                    <span>João da Silva</span>
+                    <a href="../index.html" class="nav-link" style="margin: 0; color: #FFFFFF; text-decoration:none;">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <div class="hero" 
+         style="background: linear-gradient(135deg, #0099DA 0%, #005BAC 50%, #0066B3 100%); color: #FFFFFF; padding: 4rem 2rem; text-align: center;">
+        <h1 class="hero-titulo" style="font-size:2.5rem;font-weight:700;margin-bottom:1rem;">Bem-vindo à Biblioteca FAETEC Três Rios</h1>
+        <p class="hero-subtitulo" style="font-size:1.2rem;opacity:0.9;margin-bottom:2rem;">Acesso a um vasto acervo de materiais educacionais e culturais</p>
+        <a href="../04 - usuario-catalogo/usuario-catalogo.html" class="btn-hero">
+            <i class="bi bi-search"></i> Catálogo
+        </a>
+        <a href="usuario-dashboard.html" class="btn-hero" style="background-color: transparent; color: #FFFFFF; border: 2px solid #FFFFFF;">
+            <i class="bi bi-house-fill"></i> Dashboard
+        </a>
+    </div>
+    
+    <!-- ===== SEÇÕES ===== -->
+    <div class="container">
+        <div class="secao">
+            <h2 style="color: #003366; text-align: center; margin-bottom: 2rem; font-weight: 700;">Sobre Nossa Biblioteca</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+                <div class="card-info">
+                    <div class="card-info-icone"><i class="bi bi-book"></i></div>
+                    <h3 class="card-info-titulo">Acervo Diverso</h3>
+                    <p class="card-info-texto">Mais de 1.250 títulos entre livros físicos, e-books e TCCs</p>
+                </div>
+                
+                <div class="card-info">
+                    <div class="card-info-icone"><i class="bi bi-laptop"></i></div>
+                    <h3 class="card-info-titulo">Acesso Digital</h3>
+                    <p class="card-info-texto">Consulte e baixe materiais digitais de qualquer lugar</p>
+                </div>
+                
+                <div class="card-info">
+                    <div class="card-info-icone"><i class="bi bi-people"></i></div>
+                    <h3 class="card-info-titulo">Comunidade</h3>
+                    <p class="card-info-texto">Conecte-se com alunos, professores e pesquisadores</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="secao">
+            <h2 style="color: #003366; text-align: center; margin-bottom: 2rem; font-weight: 700;">Horários de Funcionamento</h2>
+            
+            <div style="background-color: #F5F5F5; border-radius: 0.75rem; padding: 2rem; max-width: 500px; margin: 0 auto;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #E9ECEF;">
+                    <span style="color: #333333; font-weight: 600;">Segunda a Sexta:</span>
+                    <span style="color: #666666;">08:00 - 18:00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #E9ECEF;">
+                    <span style="color: #333333; font-weight: 600;">Sábado:</span>
+                    <span style="color: #666666;">09:00 - 13:00</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: #333333; font-weight: 600;">Domingo:</span>
+                    <span style="color: #666666;">Fechado</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="secao">
+            <h2 style="color: #003366; text-align: center; margin-bottom: 2rem; font-weight: 700;">Contato</h2>
+            
+            <div style="background-color: #F5F5F5; border-radius: 0.75rem; padding: 2rem; max-width: 500px; margin: 0 auto; text-align: center;">
+                <p style="color: #666666; margin-bottom: 1rem;">
+                    <i class="bi bi-telephone"></i> (24) 3345-1234
+                </p>
+                <p style="color: #666666; margin-bottom: 1rem;">
+                    <i class="bi bi-envelope"></i> biblioteca@faetec.rj.gov.br
+                </p>
+                <p style="color: #666666;">
+                    <i class="bi bi-geo-alt"></i> Rua das Flores, 100 - Três Rios, RJ
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-faetec">
+        <p style="margin: 0;">&copy; 2024 Biblioteca FAETEC Três Rios. Todos os direitos reservados.</p>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

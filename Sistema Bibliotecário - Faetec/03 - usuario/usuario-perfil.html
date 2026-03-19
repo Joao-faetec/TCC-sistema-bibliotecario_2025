@@ -1,0 +1,137 @@
+  <!DOCTYPE html>
+  <html lang="pt-BR">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Biblioteca FAETEC</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="usuario-perfil.css">
+
+  </head>
+  <body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-usuario">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="usuario-dashboard.html">
+          <i class="bi bi-book-fill"></i> FAETEC Biblioteca
+        </a>
+
+        <button class="navbar-toggler" type="button" id="sidebarToggle" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="ms-auto user-info">
+          <img src="https://via.placeholder.com/40/005BAC/FFFFFF?text=ALU" alt="Avatar">
+          <span>João Silva</span>
+          <a href="../index.html" class="text-white ms-2" style="text-decoration:none;"><i class="bi bi-box-arrow-right"></i></a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar-usuario" id="sidebar">
+      <div class="sidebar-section">Início</div>
+      <a href="usuario-dashboard.html" class="sidebar-item"><i class="bi bi-house-fill"></i> Dashboard</a>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">Biblioteca</div>
+      <a href="../04 - usuario-catalogo/usuario-catalogo.html" class="sidebar-item"><i class="bi bi-search"></i> Catálogo</a>
+      <a href="usuario-reservas.html" class="sidebar-item"><i class="bi bi-bookmark-fill"></i> Reservas</a>
+      <a href="usuario-historico.html" class="sidebar-item"><i class="bi bi-clock-history"></i> Histórico</a>
+      <a href="usuario-favoritos.html" class="sidebar-item"><i class="bi bi-heart-fill"></i> Favoritos</a>
+
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">Conta</div>
+      <a href="usuario-perfil.html" class="sidebar-item active"><i class="bi bi-person-fill"></i> Perfil</a>
+      <a href="../index.html" class="sidebar-item"><i class="bi bi-box-arrow-right"></i> Sair</a>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-wrap">
+      <header class="profile-header">
+        <div class="profile-card" style="width:100%;">
+          <div class="avatar-large"><i class="bi bi-person-fill"></i></div>
+          <div>
+            <p class="profile-name">João Silva Santos</p>
+            <p class="profile-meta">
+              <i class="bi bi-envelope"></i> joao.silva@aluno.faetec.rj.gov.br &nbsp; • &nbsp;
+              <i class="bi bi-briefcase"></i> Aluno &nbsp; • &nbsp;
+              <span style="display:inline-block;background:#D4EDDA;color:#155724;padding:.25rem .6rem;border-radius:8px;font-weight:700;font-size:.85rem;">Ativo</span>
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section class="row g-4">
+        <div class="col-12 col-lg-6">
+          <div class="info-card">
+            <h5 style="color:var(--blue-2); font-weight:700; margin-bottom:1rem;"><i class="bi bi-person-circle"></i> Informações Pessoais</h5>
+
+            <div class="mb-3">
+              <label class="form-label">Nome Completo</label>
+              <input class="form-control" value="João Silva Santos" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">E-mail Pessoal</label>
+              <input class="form-control" value="joao.silva@aluno.faetec.rj.gov.br" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Data de Nascimento</label>
+              <input class="form-control" value="15/03/2005" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Endereço Completo</label>
+              <input class="form-control" value="Rua das Flores, 123 - Apt 45" readonly>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="info-card">
+            <h5 style="color:var(--blue-2); font-weight:700; margin-bottom:1rem;"><i class="bi bi-gear"></i> Configurações</h5>
+
+            <div class="mb-3">
+              <label class="form-label">Tipo de Conta</label>
+              <input class="form-control" value="Aluno" readonly>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Membro desde</label>
+              <input class="form-control" value="01/02/2023" readonly>
+            </div>
+
+            <div class="d-flex gap-2">
+              <a class="btn btn-outline-secondary" href="#"><i class="bi bi-pencil"></i> Editar Perfil</a>
+              <a class="btn btn-danger" href="#"><i class="bi bi-lock-fill"></i> Alterar Senha</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Toggle sidebar (mobile)
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.querySelector('.sidebar-usuario');
+
+    if (sidebarToggle && sidebar) {
+      sidebarToggle.addEventListener('click', () => sidebar.classList.toggle('show'));
+    }
+
+    // Close sidebar when clicking a link on mobile
+    document.querySelectorAll('.sidebar-usuario .sidebar-item, .sidebar-usuario a').forEach(a=>{
+      a.addEventListener('click', () => {
+        if(window.innerWidth < 992 && sidebar.classList.contains('show')) sidebar.classList.remove('show');
+      });
+    });
+  </script>
+  </body>
+  </html>

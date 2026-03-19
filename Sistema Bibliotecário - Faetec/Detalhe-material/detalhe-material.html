@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca FAETEC</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="detalhe-material.css">
+
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-faetec">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="bi bi-book-fill"></i> FAETEC Biblioteca</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="ms-auto d-flex gap-3">
+                <a href="../03 - usuario/usuario-dashboard.html">Dashbord</a>
+                <a href="../03 - usuario/usuario-eventos-novidades.html">Eventos</a>
+                <a href="../03 - usuario/usuario-favoritos.html">Favoritos</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="page-container">
+    <a href="../04 - usuario-catalogo/usuario-catalogo.html" class="voltar-link"><i class="bi bi-arrow-left"></i> Voltar ao Acervo</a>
+
+    <div class="material-header">
+        <div class="material-livro-container">
+            <div class="material-capa-grande"><img src="../00 - Imagens e arquivos/Capa - Clean Code.jpg" alt="Capa do livro" class="capa-detalhe"></div>
+            <div class="material-info">
+                <h1>Código Limpo</h1>
+                <p>Robert C. Martin</p>
+                <div class="tags">
+                    <span>Computação</span>
+                    <span>Livro Físico</span>
+                    <span><i class="bi bi-check-circle-fill"></i> Disponível (3)</span>
+                </div>
+                <div class="acoes">
+                    <button class="btn-acao" id="btn-reserva"><i class="bi bi-bookmark-fill"></i> Reservar Exemplar</button>
+                    <button class="btn-acao btn-acao-secundario" id="btn-favorito"><i class="bi bi-heart"></i> Adicionar aos Favoritos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="material-detalhes">
+        <h3>Informações do Material</h3>
+        <div class="detalhes-grid">
+            <div>
+                <div class="detalhe-item"><div class="detalhe-label">Autor(es)</div><div class="detalhe-valor">Robert C. Martin </div></div>
+                <div class="detalhe-item"><div class="detalhe-label">Editora</div><div class="detalhe-valor">Alta Books</div></div>
+                <div class="detalhe-item"><div class="detalhe-label">Ano de Publicação</div><div class="detalhe-valor">2009</div></div>
+                <div class="detalhe-item"><div class="detalhe-label">ISBN-10</div><div class="detalhe-valor">8576082675</div></div>
+            </div>
+            <div>
+                <div class="detalhe-item"><div class="detalhe-label">Categoria</div><div class="detalhe-valor">Computação e Informática</div></div>
+                <div class="detalhe-item"><div class="detalhe-label">Idioma</div><div class="detalhe-valor">Português</div></div>
+                <div class="detalhe-item"><div class="detalhe-label">Número de Páginas</div><div class="detalhe-valor">425</div></div>
+                <div class="detalhe-item"><div class="detalhe-label">Edição</div><div class="detalhe-valor">1ª Edição</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="material-detalhes">
+        <h3>Sinopse</h3>
+        <div class="sinopse-section"><p>Mesmo um código ruim pode funcionar. Mas se ele não for limpo, pode acabar com uma empresa de desenvolvimento. Perdem-se a cada ano horas incontáveis e recursos importantes devido a um código mal escrito. Mas não precisa ser assim.</p></div>
+    </div>
+
+    <div class="material-detalhes">
+        <h3>Exemplares Disponíveis</h3>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead><tr><th>Código</th><th>Localização</th><th>Condição</th><th>Status</th></tr></thead>
+                <tbody>
+                    <tr><td>EX001</td><td>Estante A-12</td><td>Excelente</td><td><span class="status-disponivel">Disponível</span></td></tr>
+                    <tr><td>EX002</td><td>Estante A-13</td><td>Bom</td><td><span class="status-disponivel">Disponível</span></td></tr>
+                    <tr><td>EX003</td><td>Estante A-14</td><td>Razoável</td><td><span class="status-disponivel">Disponível</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL RESERVA -->
+<div class="modal-overlay" id="modal-reserva">
+    <div class="modal-content">
+        <h4>Confirme a Reserva</h4>
+        <p>Você deve aceitar os termos para continuar.</p>
+        <div style="text-align: left; margin: 1rem 0;">
+            <input type="checkbox" id="aceitar-termos"> <label for="aceitar-termos">Aceito os termos</label>
+        </div>
+        <div style="display: flex; justify-content: space-between; gap: 1rem;">
+            <button class="btn-acao" id="confirmar-reserva">Confirmar</button>
+            <button class="btn-acao btn-acao-secundario" id="cancelar-reserva">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL FAVORITO -->
+<div class="modal-message" id="modal-favorito"></div>
+
+<script>
+const btnReserva = document.getElementById('btn-reserva');
+const modalReserva = document.getElementById('modal-reserva');
+const btnConfirmar = document.getElementById('confirmar-reserva');
+const btnCancelar = document.getElementById('cancelar-reserva');
+
+btnReserva.addEventListener('click', () => { modalReserva.style.display = 'flex'; });
+btnConfirmar.addEventListener('click', () => {
+    const checkbox = document.getElementById('aceitar-termos');
+    if (!checkbox.checked) {
+        alert('Você precisa aceitar os termos!');
+        return;
+    }
+    btnReserva.textContent = 'Aguarde a aprovação';
+    btnReserva.classList.add('btn-aguardando');
+    btnReserva.disabled = true;
+    modalReserva.style.display = 'none';
+});
+btnCancelar.addEventListener('click', () => { modalReserva.style.display = 'none'; });
+
+// FAVORITOS
+const btnFavorito = document.getElementById('btn-favorito');
+const modalFavorito = document.getElementById('modal-favorito');
+let favoritoAtivo = false;
+
+btnFavorito.addEventListener('click', () => {
+    favoritoAtivo = !favoritoAtivo;
+    if (favoritoAtivo) {
+        btnFavorito.innerHTML = '<i class="bi bi-heart-fill"></i> Remover dos Favoritos';
+        modalFavorito.textContent = 'Livro adicionado como favorito!';
+    } else {
+        btnFavorito.innerHTML = '<i class="bi bi-heart"></i> Adicionar aos Favoritos';
+        modalFavorito.textContent = 'Livro removido dos favoritos!';
+    }
+    modalFavorito.style.display = 'block';
+    setTimeout(() => { modalFavorito.style.display = 'none'; }, 2000);
+});
+</script>
+
+</body>
+</html>

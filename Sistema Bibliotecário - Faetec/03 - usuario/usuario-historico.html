@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca FAETEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="usuario-historico.css">
+
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-usuario">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="usuario-dashboard.html">
+                <i class="bi bi-book-fill"></i> FAETEC Biblioteca
+            </a>
+            <div class="ms-auto user-info">
+                <img src="https://via.placeholder.com/40/005BAC/FFFFFF?text=ALU" alt="Avatar">
+                <span>João Silva</span>
+                <a href="../index.html" class="nav-link text-white"><i class="bi bi-box-arrow-right"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar-usuario" id="sidebar">
+        <div class="sidebar-section-title">Início</div>
+        <a href="usuario-dashboard.html" class="sidebar-usuario-item">
+            <i class="bi bi-house-fill"></i> <span>Dashboard</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-title">Biblioteca</div>
+        <a href="../04 - usuario-catalogo/usuario-catalogo.html" class="sidebar-usuario-item">
+            <i class="bi bi-search"></i> <span>Catálogo</span>
+        </a>
+        <a href="usuario-historico.html" class="sidebar-usuario-item active">
+            <i class="bi bi-clock-history"></i> <span>Histórico</span>
+        </a>
+        <a href="usuario-favoritos.html" class="sidebar-usuario-item">
+            <i class="bi bi-heart-fill"></i> <span>Favoritos</span>
+        </a>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-section-title">Conta</div>
+        <a href="usuario-perfil.html" class="sidebar-usuario-item">
+            <i class="bi bi-person-fill"></i> <span>Perfil</span>
+        </a>
+        <a href="../index.html" class="sidebar-usuario-item">
+            <i class="bi bi-box-arrow-right"></i> <span>Sair</span>
+        </a>
+    </aside>
+
+    <!-- CONTEÚDO -->
+    <main class="main-content">
+        <div class="historico-card">
+            <h2 style="color: #005BAC; margin-bottom: 2rem; font-weight: 700;">
+                <i class="bi bi-clock-history"></i> Histórico de Atividades
+            </h2>
+
+            <!-- Itens do histórico -->
+            <div class="historico-item">
+                <div class="historico-icon reserva"><i class="bi bi-bookmark-fill"></i></div>
+                <div class="historico-info">
+                    <div class="historico-titulo">Reserva Realizada</div>
+                    <div class="historico-material">O Senhor dos Anéis</div>
+                    <div class="historico-data"><i class="bi bi-calendar"></i> 28/10/2024 às 14:30</div>
+                </div>
+                <div><span class="historico-status ativo"><i class="bi bi-check-circle-fill"></i> Ativa</span></div>
+            </div>
+
+            <div class="historico-item">
+                <div class="historico-icon download"><i class="bi bi-download"></i></div>
+                <div class="historico-info">
+                    <div class="historico-titulo">Download Realizado</div>
+                    <div class="historico-material">Clean Code.pdf</div>
+                    <div class="historico-data"><i class="bi bi-calendar"></i> 27/10/2024 às 10:15</div>
+                </div>
+                <div><span class="historico-status concluido"><i class="bi bi-check-circle-fill"></i> Concluído</span></div>
+            </div>
+
+            <div class="historico-item">
+                <div class="historico-icon visualizacao"><i class="bi bi-eye-fill"></i></div>
+                <div class="historico-info">
+                    <div class="historico-titulo">Visualização Online</div>
+                    <div class="historico-material">Arquitetura de Software Moderna (TCC)</div>
+                    <div class="historico-data"><i class="bi bi-calendar"></i> 26/10/2024 às 16:45</div>
+                </div>
+                <div><span class="historico-status concluido"><i class="bi bi-check-circle-fill"></i> Concluído</span></div>
+            </div>
+
+            <div class="historico-item">
+                <div class="historico-icon reserva"><i class="bi bi-bookmark-fill"></i></div>
+                <div class="historico-info">
+                    <div class="historico-titulo">Devolução Realizada</div>
+                    <div class="historico-material">Dom Casmurro</div>
+                    <div class="historico-data"><i class="bi bi-calendar"></i> 25/10/2024 às 09:30</div>
+                </div>
+                <div><span class="historico-status concluido"><i class="bi bi-check-circle-fill"></i> Concluído</span></div>
+            </div>
+
+            <div class="historico-item">
+                <div class="historico-icon reserva"><i class="bi bi-bookmark-fill"></i></div>
+                <div class="historico-info">
+                    <div class="historico-titulo">Retirada de Exemplar</div>
+                    <div class="historico-material">1984 - George Orwell</div>
+                    <div class="historico-data"><i class="bi bi-calendar"></i> 20/10/2024 às 14:00</div>
+                </div>
+                <div><span class="historico-status atrasado"><i class="bi bi-exclamation-circle-fill"></i> Atrasado</span></div>
+            </div>
+
+            <div class="historico-item">
+                <div class="historico-icon download"><i class="bi bi-download"></i></div>
+                <div class="historico-info">
+                    <div class="historico-titulo">Download Realizado</div>
+                    <div class="historico-material">Design Patterns.pdf</div>
+                    <div class="historico-data"><i class="bi bi-calendar"></i> 18/10/2024 às 11:20</div>
+                </div>
+                <div><span class="historico-status concluido"><i class="bi bi-check-circle-fill"></i> Concluído</span></div>
+            </div>
+        </div>
+
+        <div class="historico-card">
+            <h3 style="color: #005BAC; margin-bottom: 1.5rem; font-weight: 700;">
+                <i class="bi bi-funnel"></i> Filtrar por Período
+            </h3>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 200px;">
+                    <label style="font-weight: 600; color: #212529; margin-bottom: 0.5rem; display: block;">Data Inicial</label>
+                    <input type="date" style="width: 100%; padding: 0.75rem; border: 2px solid #E9ECEF; border-radius: 0.5rem;">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label style="font-weight: 600; color: #212529; margin-bottom: 0.5rem; display: block;">Data Final</label>
+                    <input type="date" style="width: 100%; padding: 0.75rem; border: 2px solid #E9ECEF; border-radius: 0.5rem;">
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <label style="font-weight: 600; color: #212529; margin-bottom: 0.5rem; display: block;">Tipo de Ação</label>
+                    <select style="width: 100%; padding: 0.75rem; border: 2px solid #E9ECEF; border-radius: 0.5rem;">
+                        <option value="">Todos</option>
+                        <option value="reserva">Reserva</option>
+                        <option value="download">Download</option>
+                        <option value="visualizacao">Visualização</option>
+                    </select>
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                    <button style="background-color: #005BAC; color: #FFFFFF; border: none; padding: 0.75rem 2rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+                        <i class="bi bi-search"></i> Filtrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leitura e Download - Sistema Bibliotecário FAETEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <style>
+        body { background-color: #F5F5F5; }
+        .navbar-usuario { background: linear-gradient(to right, #007BFF, #0057A6, #0066B3) !important; }
+        .sidebar-usuario { background-color: #FFFFFF; border-right: 1px solid #E9ECEF; min-height: calc(100vh - 70px); padding: 2rem 0; position: sticky; top: 70px; }
+        .sidebar-usuario-item { padding: 1rem 1.5rem; color: #212529; text-decoration: none; display: flex; align-items: center; gap: 1rem; transition: all 0.3s ease; border-left: 4px solid transparent; font-weight: 500; }
+        .sidebar-usuario-item:hover { background-color: #F5F5F5; border-left-color: #007BFF; color: #0057A6; }
+        .sidebar-usuario-item.active { background-color: #F5F5F5; border-left-color: #0057A6; color: #0057A6; }
+        .main-content { padding: 2rem; }
+        .reader-container { background-color: #FFFFFF; border-radius: 1rem; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); }
+        .reader-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 2px solid #E9ECEF; }
+        .reader-title { color: #0057A6; font-weight: 700; }
+        .reader-toolbar { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+        .btn-reader { background-color: #0057A6; color: #FFFFFF; border: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .btn-reader:hover { background-color: #007BFF; transform: translateY(-2px); box-shadow: 0 0.5rem 1rem rgba(0, 87, 166, 0.3); }
+        .btn-reader-secondary { background-color: transparent; color: #0057A6; border: 2px solid #0057A6; }
+        .btn-reader-secondary:hover { background-color: #0057A6; color: #FFFFFF; }
+        .pdf-viewer { width: 100%; height: 600px; border: 1px solid #E9ECEF; border-radius: 0.5rem; background-color: #F5F5F5; display: flex; align-items: center; justify-content: center; color: #6C757D; }
+        .download-card { background-color: #F5F5F5; border-left: 4px solid #0057A6; padding: 1.5rem; border-radius: 0.5rem; margin-bottom: 1rem; }
+        .download-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background-color: #FFFFFF; border-radius: 0.5rem; margin-bottom: 1rem; }
+        .download-info { flex-grow: 1; }
+        .download-nome { font-weight: 600; color: #0057A6; }
+        .download-tamanho { color: #6C757D; font-size: 0.9rem; }
+        @media (max-width: 768px) { .sidebar-usuario { display: none; } .main-content { padding: 1rem; } .pdf-viewer { height: 400px; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-usuario">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html" style="font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="bi bi-book-fill"></i> FAETEC Biblioteca
+            </a>
+            <button class="navbar-toggler" type="button" id="sidebarToggle" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="ms-auto" style="display: flex; align-items: center; gap: 1rem; color: #FFFFFF;">
+                <img src="https://via.placeholder.com/40/0057A6/FFFFFF?text=ALU" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #FFFFFF;">
+                <span>João Silva</span>
+                <a href="login.html" class="nav-link" style="margin: 0; color: #FFFFFF;"><i class="bi bi-box-arrow-right"></i></a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-fluid" style="display: flex;">
+        <aside class="sidebar-usuario col-lg-2" id="sidebar">
+            <a href="dashboard.html" class="sidebar-usuario-item"><i class="bi bi-house-fill"></i> <span>Dashboard</span></a>
+            <a href="usuario-acervo.html" class="sidebar-usuario-item"><i class="bi bi-book-half"></i> <span>Acervo</span></a>
+            <a href="usuario-historico.html" class="sidebar-usuario-item"><i class="bi bi-clock-history"></i> <span>Histórico</span></a>
+            <a href="usuario-favoritos.html" class="sidebar-usuario-item"><i class="bi bi-heart-fill"></i> <span>Favoritos</span></a>
+            <a href="usuario-anotacoes.html" class="sidebar-usuario-item"><i class="bi bi-sticky-fill"></i> <span>Anotações</span></a>
+            <a href="perfil.html" class="sidebar-usuario-item"><i class="bi bi-person-fill"></i> <span>Perfil</span></a>
+        </aside>
+        
+        <main class="main-content col-lg-10">
+            <div class="reader-container">
+                <div class="reader-header">
+                    <h2 class="reader-title">Clean Code - Leitura Online</h2>
+                    <button onclick="alert('Fechar leitor')" style="background: none; border: none; color: #6C757D; font-size: 1.5rem; cursor: pointer;">
+                        <i class="bi bi-x-lg"></i>
+                    </button>
+                </div>
+                
+                <div class="reader-toolbar">
+                    <button class="btn-reader">
+                        <i class="bi bi-zoom-in"></i> Aumentar
+                    </button>
+                    <button class="btn-reader">
+                        <i class="bi bi-zoom-out"></i> Diminuir
+                    </button>
+                    <button class="btn-reader btn-reader-secondary">
+                        <i class="bi bi-fullscreen"></i> Tela Cheia
+                    </button>
+                    <button class="btn-reader btn-reader-secondary">
+                        <i class="bi bi-download"></i> Baixar
+                    </button>
+                    <button class="btn-reader btn-reader-secondary">
+                        <i class="bi bi-printer"></i> Imprimir
+                    </button>
+                </div>
+                
+                <div class="pdf-viewer">
+                    <div style="text-align: center;">
+                        <i class="bi bi-file-earmark-pdf" style="font-size: 3rem; color: #0057A6; margin-bottom: 1rem; display: block;"></i>
+                        <p>Visualizador de PDF/EPUB</p>
+                        <small>Página 1 de 450</small>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px solid #E9ECEF;">
+                    <button class="btn-reader btn-reader-secondary" style="flex: 1; margin-right: 1rem;">
+                        <i class="bi bi-chevron-left"></i> Página Anterior
+                    </button>
+                    <span style="color: #6C757D; font-weight: 600;">Página <strong>1</strong> de <strong>450</strong></span>
+                    <button class="btn-reader btn-reader-secondary" style="flex: 1; margin-left: 1rem;">
+                        Próxima Página <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="reader-container">
+                <h3 style="color: #0057A6; margin-bottom: 1.5rem; font-weight: 700;">
+                    <i class="bi bi-download"></i> Downloads Disponíveis
+                </h3>
+                
+                <div class="download-item">
+                    <div class="download-info">
+                        <div class="download-nome">Clean Code.pdf</div>
+                        <div class="download-tamanho">12.5 MB</div>
+                    </div>
+                    <button class="btn-reader" onclick="alert('Download iniciado!')">
+                        <i class="bi bi-download"></i> Baixar
+                    </button>
+                </div>
+                
+                <div class="download-item">
+                    <div class="download-info">
+                        <div class="download-nome">Clean Code.epub</div>
+                        <div class="download-tamanho">8.3 MB</div>
+                    </div>
+                    <button class="btn-reader" onclick="alert('Download iniciado!')">
+                        <i class="bi bi-download"></i> Baixar
+                    </button>
+                </div>
+                
+                <div class="download-item">
+                    <div class="download-info">
+                        <div class="download-nome">Clean Code.mobi</div>
+                        <div class="download-tamanho">7.8 MB</div>
+                    </div>
+                    <button class="btn-reader" onclick="alert('Download iniciado!')">
+                        <i class="bi bi-download"></i> Baixar
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('show');
+        });
+    </script>
+</body>
+</html>

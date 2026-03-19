@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca FAETEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="usuario-leitor.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-faetec">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="../03 - usuario/usuario-dashboard.html" style="font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="bi bi-book"></i> FAETEC Biblioteca
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto" style="gap: 1rem; display: flex; align-items: center;">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../03 - usuario/usuario-dashboard.html">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../03 - usuario/usuario-favoritos.html">Favoritos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../03 - usuario/usuario-eventos-novidades.html">Eventos</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Bloco de Leitura -->
+    <div class="leitor-container">
+        <div class="leitor-header">
+            <div class="leitor-titulo">Ebook</div>
+            <div class="leitor-controles">
+                <a href="../Detalhe-material/detalhe-material-digital.html" class="btn-leitor"><i class="bi bi-x-lg"></i> Fechar</a>
+            </div>
+        </div>
+        <div class="leitor-conteudo" id="conteudo-leitor">
+          <h2 style="color: #003366; margin-bottom: 1.5rem;">Entendendo algorítimos</h2>
+
+<p>
+    Um guia ilustrado para programadores e outros curiosos. Um algoritmo nada mais é do que um procedimento 
+    passo a passo para a resolução de um problema. Os algoritmos que você mais utilizará como um programador 
+    já foram descobertos, testados e provados.
+</p>
+
+<p style="margin-top: 1.5rem;">
+    Se você quer entendê-los, mas se recusa a estudar páginas e mais páginas de provas, este é o livro certo. 
+    Este guia cativante e completamente ilustrado torna simples aprender como utilizar os principais algoritmos nos seus programas. 
+    O livro Entendendo Algoritmos apresenta uma abordagem agradável para esse tópico essencial da ciência da computação.
+</p>
+
+<p style="margin-top: 1.5rem;">
+    Nele, você aprenderá como aplicar algoritmos comuns nos problemas de programação enfrentados diariamente. 
+    Você começará com tarefas básicas como a ordenação e a pesquisa. 
+    Com a prática, você enfrentará problemas mais complexos, como a compressão de dados e a inteligência artificial. 
+</p>
+
+        </div>
+
+        <!-- Rodapé com navegação -->
+        <div class="leitor-rodape">
+            <button class="btn-leitor" id="prevPage"><i class="bi bi-chevron-left"></i> Anterior</button>
+            <div class="progresso-leitura">
+                <div class="progress">
+                    <div class="progress-bar" id="barraProgresso" style="width: 0%;"></div>
+                </div>
+                <small id="paginaAtual" style="color: #666666; margin-top: 0.5rem; display: block;">Página 1 de 3</small>
+            </div>
+            <button class="btn-leitor" id="nextPage">Próximo <i class="bi bi-chevron-right"></i></button>
+        </div>
+    </div>
+
+    <script>
+        const paginas = [
+            '<p>Um guia ilustrado para programadores e outros curiosos. Um algoritmo nada mais é do que um procedimento passo a passo para a resolução de um problema. Os algoritmos que você mais utilizará como um programador já foram descobertos, testados e provados.</p>',
+            '<p style="margin-top: 1.5rem;">Se você quer entendê-los, mas se recusa a estudar páginas e mais páginas de provas, este é o livro certo. Este guia cativante e completamente ilustrado torna simples aprender como utilizar os principais algoritmos nos seus programas. O livro Entendendo Algoritmos apresenta uma abordagem agradável para esse tópico essencial da ciência da computação.</p>',
+            '<p style="margin-top: 1.5rem;">Nele, você aprenderá como aplicar algoritmos comuns nos problemas de programação enfrentados diariamente. Você começará com tarefas básicas como a ordenação e a pesquisa. Com a prática, você enfrentará problemas mais complexos, como a compressão de dados e a inteligência artificial. </p>'
+        ];
+
+        let paginaAtual = 0;
+        const conteudoLeitor = document.getElementById('conteudo-leitor');
+        const barraProgresso = document.getElementById('barraProgresso');
+        const paginaDisplay = document.getElementById('paginaAtual');
+
+        function atualizarLeitura() {
+            conteudoLeitor.innerHTML = `<h2 style="color: #003366; margin-bottom: 1.5rem;">Entendendo algorítimos</h2>` + paginas[paginaAtual];
+            const porcentagem = ((paginaAtual + 1) / paginas.length) * 100;
+            barraProgresso.style.width = porcentagem + '%';
+            paginaDisplay.textContent = `Página ${paginaAtual + 1} de ${paginas.length}`;
+        }
+
+        document.getElementById('prevPage').addEventListener('click', () => {
+            if(paginaAtual > 0) {
+                paginaAtual--;
+                atualizarLeitura();
+            }
+        });
+
+        document.getElementById('nextPage').addEventListener('click', () => {
+            if(paginaAtual < paginas.length - 1) {
+                paginaAtual++;
+                atualizarLeitura();
+            }
+        });
+
+        atualizarLeitura();
+    </script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca FAETEC</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="admin-relatorios.css">
+    
+    <style>
+        body {
+            background-color: #F8F9FA;
+        }
+        
+        .main-container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+        }
+        
+        .admin-sidebar {
+            width: 250px;
+        }
+        
+        .admin-content {
+            flex: 1;
+            margin-left: 250px;
+        }
+        
+        .chart-placeholder {
+            background: linear-gradient(135deg, #F0F7FF 0%, #E8F4F8 100%);
+            border: 2px dashed #007DC5;
+            border-radius: 1rem;
+            padding: 3rem;
+            text-align: center;
+            color: #007DC5;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        
+        .chart-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark admin-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand admin-navbar-brand" href="admin-dashboard.html">
+                <i class="bi bi-shield-lock-fill"></i>
+                FAETEC Admin
+            </a>
+            <button class="navbar-toggler" type="button" id="sidebarToggle" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="ms-auto">
+                <div style="display: flex; align-items: center; gap: 1rem; color: #FFFFFF;">
+                    <img src="https://via.placeholder.com/40/007DC5/FFFFFF?text=AD" alt="Avatar" class="admin-user-avatar">
+                    <span>Administrador</span>
+                    <a href="../index.html" class="nav-link" style="margin: 0; color: #FFFFFF;">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Container Principal -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="sidebar">
+            <ul class="admin-sidebar-nav">
+                <li class="admin-sidebar-section-title">Painel Admin</li>
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-dashboard.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-speedometer2"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                
+                <li class="admin-sidebar-divider"></li>
+                <li class="admin-sidebar-section-title">Gerenciamento</li>
+                
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-usuarios.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-people-fill"></i>
+                        <span>Usuários</span>
+                    </a>
+                </li>
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-profissionais.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-briefcase-fill"></i>
+                        <span>Profissionais</span>
+                    </a>
+                </li>
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-relatorios.html" class="admin-sidebar-nav-link active">
+                        <i class="bi bi-bar-chart-fill"></i>
+                        <span>Relatórios</span>
+                    </a>
+                </li>
+                <li class="admin-sidebar-nav-item">
+                    <a href="admin-logs.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-clock-history"></i>
+                        <span>Logs de Acesso</span>
+                    </a>
+                </li>
+                
+                <li class="admin-sidebar-divider"></li>
+                <li class="admin-sidebar-section-title">Sistema</li>
+                
+                 <li class="sidebar-nav-item">
+                    <a href="admin-perfil.html" class="sidebar-nav-link">
+                        <i class="bi bi-person-fill"></i>
+                        <span>Perfil</span>
+                    </a>
+                </li>
+                <li class="admin-sidebar-nav-item">
+                    <a href="../index.html" class="admin-sidebar-nav-link">
+                        <i class="bi bi-box-arrow-right"></i>
+                        <span>Sair</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Conteúdo Principal -->
+        <main class="admin-content">
+            <!-- Header da Página -->
+            <div class="admin-page-header">
+                <h1>Relatórios e Estatísticas</h1>
+                <p>Visualize dados e métricas do sistema bibliotecário</p>
+            </div>
+            
+            <!-- Filtros -->
+            <div class="admin-card">
+                <div class="admin-filter-group">
+                    <select id="filterPeriodo" class="form-select" style="max-width: 200px;">
+                        <option value="mes">Este Mês</option>
+                        <option value="trimestre">Este Trimestre</option>
+                        <option value="semestre">Este Semestre</option>
+                        <option value="ano">Este Ano</option>
+                    </select>
+                    
+                    <button type="button" class="admin-btn admin-btn-primary">
+                        <i class="bi bi-download"></i>
+                        Exportar PDF
+                    </button>
+                    
+                    <button type="button" class="admin-btn admin-btn-secondary">
+                        <i class="bi bi-file-earmark-spreadsheet"></i>
+                        Exportar Excel
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Grid de Estatísticas Principais -->
+            <div class="admin-stats-grid">
+                <!-- Card 1: Total de Usuários -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon primary">
+                        <i class="bi bi-people-fill"></i>
+                    </div>
+                    <div class="admin-stat-content">
+                        <h3>Total de Usuários</h3>
+                        <p class="stat-value">1.245</p>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Usuários Ativos -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon success">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <div class="admin-stat-content">
+                        <h3>Usuários Ativos</h3>
+                        <p class="stat-value">1.089</p>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Usuários Inativos -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon warning">
+                        <i class="bi bi-dash-circle-fill"></i>
+                    </div>
+                    <div class="admin-stat-content">
+                        <h3>Usuários Inativos</h3>
+                        <p class="stat-value">156</p>
+                    </div>
+                </div>
+                
+                <!-- Card 4: Total de Reservas -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon primary">
+                        <i class="bi bi-bookmark-fill"></i>
+                    </div>
+                    <div class="admin-stat-content">
+                        <h3>Total de Reservas</h3>
+                        <p class="stat-value">3.456</p>
+                    </div>
+                </div>
+                
+                <!-- Card 5: Total de Downloads -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon success">
+                        <i class="bi bi-download"></i>
+                    </div>
+                    <div class="admin-stat-content">
+                        <h3>Total de Downloads</h3>
+                        <p class="stat-value">8.923</p>
+                    </div>
+                </div>
+                
+                <!-- Card 6: Materiais Cadastrados -->
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon info">
+                        <i class="bi bi-book-fill"></i>
+                    </div>
+                    <div class="admin-stat-content">
+                        <h3>Materiais Cadastrados</h3>
+                        <p class="stat-value">2.134</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Gráficos e Análises -->
+            <div class="row">
+                <!-- Gráfico 1: Reservas por Mês -->
+                <div class="col-lg-6">
+                    <div class="admin-chart-container">
+                        <div class="admin-section-title">
+                            <i class="bi bi-graph-up"></i>
+                            Reservas por Mês
+                        </div>
+                        <div class="chart-placeholder">
+                            <i class="bi bi-bar-chart"></i>
+                            <p>Gráfico de Reservas por Mês</p>
+                            <small>Integre Chart.js para visualização</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Gráfico 2: Downloads por Mês -->
+                <div class="col-lg-6">
+                    <div class="admin-chart-container">
+                        <div class="admin-section-title">
+                            <i class="bi bi-graph-up"></i>
+                            Downloads por Mês
+                        </div>
+                        <div class="chart-placeholder">
+                            <i class="bi bi-line-chart"></i>
+                            <p>Gráfico de Downloads por Mês</p>
+                            <small>Integre Chart.js para visualização</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Materiais Mais Reservados -->
+            <div class="admin-card">
+                <div class="admin-section-title">
+                    <i class="bi bi-star-fill"></i>
+                    Materiais Mais Reservados
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Posição</th>
+                                <th>Título</th>
+                                <th>Autor</th>
+                                <th>Tipo</th>
+                                <th>Reservas</th>
+                                <th>Percentual</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1º</strong></td>
+                                <td>O Senhor dos Anéis</td>
+                                <td>J.R.R. Tolkien</td>
+                                <td><span class="admin-badge admin-badge-admin">Livro</span></td>
+                                <td>245</td>
+                                <td>
+                                    <div style="width: 100px; height: 20px; background-color: #E9ECEF; border-radius: 10px; overflow: hidden;">
+                                        <div style="width: 85%; height: 100%; background-color: #007DC5;"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>2º</strong></td>
+                                <td>Dom Casmurro</td>
+                                <td>Machado de Assis</td>
+                                <td><span class="admin-badge admin-badge-admin">Livro</span></td>
+                                <td>198</td>
+                                <td>
+                                    <div style="width: 100px; height: 20px; background-color: #E9ECEF; border-radius: 10px; overflow: hidden;">
+                                        <div style="width: 68%; height: 100%; background-color: #007DC5;"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>3º</strong></td>
+                                <td>1984</td>
+                                <td>George Orwell</td>
+                                <td><span class="admin-badge admin-badge-admin">Livro</span></td>
+                                <td>167</td>
+                                <td>
+                                    <div style="width: 100px; height: 20px; background-color: #E9ECEF; border-radius: 10px; overflow: hidden;">
+                                        <div style="width: 57%; height: 100%; background-color: #007DC5;"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>4º</strong></td>
+                                <td>Introdução à Programação</td>
+                                <td>Diversos</td>
+                                <td><span class="admin-badge admin-badge-professor">PDF</span></td>
+                                <td>142</td>
+                                <td>
+                                    <div style="width: 100px; height: 20px; background-color: #E9ECEF; border-radius: 10px; overflow: hidden;">
+                                        <div style="width: 49%; height: 100%; background-color: #007DC5;"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><strong>5º</strong></td>
+                                <td>Clean Code</td>
+                                <td>Robert C. Martin</td>
+                                <td><span class="admin-badge admin-badge-professor">Livro</span></td>
+                                <td>128</td>
+                                <td>
+                                    <div style="width: 100px; height: 20px; background-color: #E9ECEF; border-radius: 10px; overflow: hidden;">
+                                        <div style="width: 44%; height: 100%; background-color: #007DC5;"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Usuários Mais Ativos -->
+            <div class="admin-card">
+                <div class="admin-section-title">
+                    <i class="bi bi-fire"></i>
+                    Usuários Mais Ativos
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Posição</th>
+                                <th>Usuário</th>
+                                <th>Tipo</th>
+                                <th>Reservas</th>
+                                <th>Downloads</th>
+                                <th>Total de Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1º</strong></td>
+                                <td>João da Silva</td>
+                                <td><span class="admin-badge admin-badge-aluno"><i class="bi bi-book"></i> Aluno</span></td>
+                                <td>42</td>
+                                <td>156</td>
+                                <td><strong>198</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>2º</strong></td>
+                                <td>Maria Santos</td>
+                                <td><span class="admin-badge admin-badge-professor"><i class="bi bi-mortarboard"></i> Professor</span></td>
+                                <td>28</td>
+                                <td>89</td>
+                                <td><strong>117</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>3º</strong></td>
+                                <td>Pedro Ferreira</td>
+                                <td><span class="admin-badge admin-badge-aluno"><i class="bi bi-book"></i> Aluno</span></td>
+                                <td>35</td>
+                                <td>72</td>
+                                <td><strong>107</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>4º</strong></td>
+                                <td>Ana Costa</td>
+                                <td><span class="admin-badge admin-badge-professor"><i class="bi bi-mortarboard"></i> Professor</span></td>
+                                <td>22</td>
+                                <td>65</td>
+                                <td><strong>87</strong></td>
+                            </tr>
+                            <tr>
+                                <td><strong>5º</strong></td>
+                                <td>Carlos Oliveira</td>
+                                <td><span class="admin-badge admin-badge-bibliotecario"><i class="bi bi-briefcase"></i> Bibliotecário</span></td>
+                                <td>18</td>
+                                <td>54</td>
+                                <td><strong>72</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts -->
+    <script>
+        // Toggle Sidebar
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        
+        sidebarToggle.addEventListener('click', function() {
+            sidebar.classList.toggle('show');
+        });
+    </script>
+</body>
+</html>

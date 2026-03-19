@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca FAETEC</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+<link href="detalhe-material-tcc.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-faetec">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#"><i class="bi bi-book-fill"></i> FAETEC Biblioteca</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <div class="ms-auto d-flex gap-3">
+                <a href="../03 - usuario/usuario-dashboard.html">Dashboard</a>
+                <a href="../03 - usuario/usuario-eventos-novidades.html">Eventos</a>
+                <a href="../03 - usuario/usuario-favoritos.html">Favoritos</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="page-container">
+    <a href="../04 - usuario-catalogo/usuario-catalogo.html" class="voltar-link"><i class="bi bi-arrow-left"></i> Voltar ao Acervo</a>
+
+    <div class="material-header">
+        <div class="material-livro-container">
+            <div class="material-capa-grande"><img src="../00 - Imagens e arquivos/Capa - TCC.png" alt="Capa do livro" class="capa-detalhe"></div>
+            <div class="material-info">
+                <h1>Sistema bibliotecário</h1>
+                <p>Alunos Mod 3 info - 2025</p>
+                <div class="tags">
+                    <span>TCC</span>
+                    <span>PDF</span>
+                    <span><i class="bi bi-check-circle-fill"></i> Disponível</span>
+                </div>
+                <div class="acoes">
+                    <button class="btn-acao" id="btn-acessar"><i class="bi bi-box-arrow-up-right"></i> Acessar</button>
+                    <button class="btn-acao btn-acao-secundario" id="btn-favorito"><i class="bi bi-heart"></i> Adicionar aos Favoritos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="material-detalhes">
+        <h3>Informações do TCC</h3>
+        <div class="detalhes-grid">
+            <div>
+                <div class="detalhe-item"><div class="detalhe-label">Aluno</div><div class="detalhe-valor">João Lucas Medeiros Azevedo</div></div>
+                <div class="detalhe-item"><div class="detalhe-label">Ano</div><div class="detalhe-valor">2025</div></div>
+                <div class="detalhe-item"><div class="detalhe-label">Orientador</div><div class="detalhe-valor">Ariane Oliveira Ferreira
+</div></div>
+            </div>
+            <div>
+                <div class="detalhe-item"><div class="detalhe-label">Categoria</div><div class="detalhe-valor">Tecnologia</div></div>
+                <div class="detalhe-item"><div class="detalhe-label">Idioma</div><div class="detalhe-valor">Português</div></div>
+                <div class="detalhe-item"><div class="detalhe-label">Formato</div><div class="detalhe-valor">PDF</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="material-detalhes">
+        <h3>Resumo</h3>
+        <div class="sinopse-section">
+            <p>Este TCC aborda a justificativa e as instruções referentes ao desenvolvimento do Sistema Bibliotecário destinado a instituição Faetec de Três Rios.</p>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL FAVORITO -->
+<div class="modal-message" id="modal-favorito"></div>
+
+<script>
+const btnAcessar = document.getElementById('btn-acessar');
+btnAcessar.addEventListener('click', () => {
+    // Redireciona para outra página (link fictício)
+    window.location.href = "../00 - Imagens e arquivos/Documentação TCC - Sistema Bibliotecário (Grupo JDE Systems) - Mod 3 ago x dez 2025.pdf";
+});
+
+// FAVORITOS
+const btnFavorito = document.getElementById('btn-favorito');
+const modalFavorito = document.getElementById('modal-favorito');
+let favoritoAtivo = false;
+
+btnFavorito.addEventListener('click', () => {
+    favoritoAtivo = !favoritoAtivo;
+    if (favoritoAtivo) {
+        btnFavorito.innerHTML = '<i class="bi bi-heart-fill"></i> Remover dos Favoritos';
+        modalFavorito.textContent = 'TCC adicionado aos favoritos!';
+    } else {
+        btnFavorito.innerHTML = '<i class="bi bi-heart"></i> Adicionar aos Favoritos';
+        modalFavorito.textContent = 'TCC removido dos favoritos!';
+    }
+    modalFavorito.style.display = 'block';
+    setTimeout(() => { modalFavorito.style.display = 'none'; }, 2000);
+});
+</script>
+
+</body>
+</html>

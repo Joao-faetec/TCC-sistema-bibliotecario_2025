@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca FAETEC</title>
+    
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="login-recuperacao.css">
+
+    <!-- Funções do JS  -->
+    <script src="login-recuperacao.css"></script>
+    
+</head>
+<body>
+    <div class="recovery-container">
+        <div class="recovery-card">
+            <!-- Alerta de erro -->
+            <div id="errorAlert" class="alert alert-danger alert-dismissible" role="alert">
+                <i class="bi bi-exclamation-circle-fill"></i>
+                <span id="errorMessage"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+            </div>
+            
+            <!-- Seção do Formulário -->
+            <div id="formSection" class="form-section">
+                <!-- Header -->
+                <div class="recovery-header">
+                    <div class="recovery-icon">
+                        <i class="bi bi-key-fill"></i>
+                    </div>
+                    <h1>Recuperar Senha</h1>
+                    <p>Insira seu Gmail para receber o link de redefinição</p>
+                </div>
+                
+                <!-- Formulário -->
+                <form id="recoveryForm" novalidate>
+                    <div class="form-group">
+                        <label for="email">Seu Gmail</label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="bi bi-envelope-fill"></i>
+                            </span>
+                            <input 
+                                type="email" 
+                                class="form-control" 
+                                id="email" 
+                                name="email"
+                                placeholder="exemplo@gmail.com" 
+                                required
+                            >
+                        </div>
+                        <div class="invalid-feedback">
+                            Por favor, insira um Gmail válido.
+                        </div>
+                        <small class="form-text text-muted">
+                            <i class="bi bi-info-circle"></i>
+                            Enviaremos um link de redefinição para seu Gmail
+                        </small>
+                    </div>
+                    
+                    <button type="submit" class="btn-recovery">
+                        <span class="btn-text">
+                            <i class="bi bi-send-fill"></i>
+                            Enviar link de redefinição
+                        </span>
+                        <span class="loading-spinner">
+                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                        </span>
+                    </button>
+                    
+                    <button type="button" class="btn-back" onclick="window.location.href='../Login/login.html'">
+                        <i class="bi bi-arrow-left"></i>
+                        Voltar ao Login
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Seção de Sucesso -->
+            <div id="successSection" class="form-section hidden">
+                <div class="success-state">
+                    <div class="success-icon">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    
+                    <h2>Email enviado com sucesso!</h2>
+                    
+                    <p>
+                        Enviamos um link de redefinição para:
+                        <br>
+                        <span class="email-highlight" id="emailDisplay"></span>
+                    </p>
+                    
+                    <div class="steps">
+                        <h4>
+                            <i class="bi bi-list-check"></i>
+                            Próximos passos:
+                        </h4>
+                        <ol>
+                            <li>Abra seu Gmail (verifique também a pasta de spam)</li>
+                            <li>Clique no link recebido</li>
+                            <li>Crie uma nova senha segura</li>
+                            <li>Faça login com sua nova senha</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="countdown-timer">
+                        <p>
+                            O link expira em <strong id="countdown">10 minutos</strong>
+                        </p>
+                    </div>
+                    
+                    <button type="button" class="btn-recovery mt-4" onclick="window.location.href='../Login/login.html'">
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Voltar ao Login
+                    </button>
+                    
+                    <button type="button" class="btn-back mt-2" onclick="resetForm()">
+                        <i class="bi bi-arrow-clockwise"></i>
+                        Tentar outro Gmail
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <!-- Funções do JS  -->
+    <script src="script.js"></script>
+    
+</body>
+</html>

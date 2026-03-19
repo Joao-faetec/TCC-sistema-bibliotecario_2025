@@ -1,0 +1,97 @@
+body {
+    background-color: #F5F5F5;
+    font-family: 'Roboto', sans-serif;
+}
+
+.navbar-faetec {
+    background: linear-gradient(to right, #007BFF, #003366) !important;
+}
+
+.leitor-container {
+    background-color: #FFFFFF;
+    border-radius: 0.75rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    overflow: hidden;
+}
+
+.leitor-header {
+    background-color: #003366;
+    color: #FFFFFF;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.leitor-titulo {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.leitor-controles {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.btn-leitor {
+    background-color: #007BFF;
+    color: #FFFFFF;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.btn-leitor:hover {
+    background-color: #FFFFFF;
+    color: #003366;
+}
+
+.leitor-conteudo {
+    padding: 2rem;
+    min-height: 400px;
+    background-color: #FAFAFA;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    color: #333333;
+    border-left: 1px solid #CCCCCC;
+    border-right: 1px solid #CCCCCC;
+}
+
+.leitor-rodape {
+    background-color: #F5F5F5;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #E9ECEF;
+}
+
+.progresso-leitura {
+    flex: 1;
+    margin: 0 1rem;
+}
+
+.progress {
+    height: 8px;
+    border-radius: 10px;
+    background-color: #E9ECEF;
+}
+
+.progress-bar {
+    background-color: #007BFF;
+    transition: width 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .leitor-conteudo { padding: 1rem; }
+    .leitor-rodape { flex-direction: column; gap: 1rem; }
+}

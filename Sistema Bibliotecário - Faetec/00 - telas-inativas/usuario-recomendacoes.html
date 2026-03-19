@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recomendações - Sistema Bibliotecário FAETEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../CSS/style.css">
+    <style>
+        body { background-color: #F5F5F5; font-family: 'Roboto', sans-serif; }
+        .navbar-faetec { background: linear-gradient(to right, #007BFF, #003366) !important; }
+        .sidebar-faetec { background-color: #FFFFFF; border-right: 1px solid #E9ECEF; min-height: calc(100vh - 70px); padding: 2rem 0; position: sticky; top: 70px; }
+        .sidebar-item { padding: 1rem 1.5rem; color: #333333; text-decoration: none; display: flex; align-items: center; gap: 1rem; transition: all 0.3s ease; border-left: 4px solid transparent; font-weight: 500; }
+        .sidebar-item:hover { background-color: #F5F5F5; border-left-color: #007BFF; color: #003366; }
+        .sidebar-item.active { background-color: #F5F5F5; border-left-color: #003366; color: #003366; }
+        .main-content { padding: 2rem; }
+        .card-recomendacao { background-color: #FFFFFF; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075); }
+        .capa-material { width: 100%; height: 250px; background: linear-gradient(135deg, #007BFF 0%, #003366 100%); border-radius: 0.5rem; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-size: 3rem; margin-bottom: 1rem; }
+        .titulo-material { color: #003366; font-weight: 700; margin-bottom: 0.5rem; }
+        .autor-material { color: #666666; font-size: 0.9rem; margin-bottom: 1rem; }
+        .categoria-badge { display: inline-block; background-color: #F5F5F5; color: #003366; padding: 0.375rem 0.75rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; margin-right: 0.5rem; margin-bottom: 0.5rem; }
+        .btn-acao { background-color: #003366; color: #FFFFFF; border: none; padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; margin-top: 1rem; }
+        .btn-acao:hover { background-color: #007BFF; }
+        .grid-recomendacoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 2rem; }
+        @media (max-width: 768px) { .sidebar-faetec { display: none; } .main-content { padding: 1rem; } .grid-recomendacoes { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-faetec">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#" style="font-weight: 700; font-size: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="bi bi-lightbulb"></i> FAETEC Biblioteca - Recomendações
+            </a>
+            <button class="navbar-toggler" type="button" id="sidebarToggle" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="ms-auto" style="display: flex; align-items: center; gap: 1rem; color: #FFFFFF;">
+                <img src="https://via.placeholder.com/40/003366/FFFFFF?text=ALU" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; border: 2px solid #FFFFFF;">
+                <span>Aluno</span>
+                <a href="#" class="nav-link" style="margin: 0; color: #FFFFFF;"><i class="bi bi-box-arrow-right"></i></a>
+            </div>
+        </div>
+    </nav>
+    
+    <div class="container-fluid" style="display: flex;">
+        <aside class="sidebar-faetec col-lg-2" id="sidebar">
+            <a href="dashboard.html" class="sidebar-item"><i class="bi bi-house-fill"></i> <span>Dashboard</span></a>
+            <a href="usuario-acervo.html" class="sidebar-item"><i class="bi bi-book-half"></i> <span>Acervo</span></a>
+            <a href="usuario-leitura-download.html" class="sidebar-item"><i class="bi bi-download"></i> <span>Downloads</span></a>
+            <a href="usuario-favoritos.html" class="sidebar-item"><i class="bi bi-star-fill"></i> <span>Favoritos</span></a>
+            <a href="usuario-recomendacoes.html" class="sidebar-item active"><i class="bi bi-lightbulb"></i> <span>Recomendações</span></a>
+            <a href="perfil.html" class="sidebar-item"><i class="bi bi-person-circle"></i> <span>Perfil</span></a>
+        </aside>
+        
+        <main class="main-content col-lg-10">
+            <h2 style="color: #003366; margin-bottom: 2rem; font-weight: 700;">
+                <i class="bi bi-lightbulb"></i> Recomendações Personalizadas
+            </h2>
+            
+            <div style="background-color: #FFFFFF; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);">
+                <p style="color: #666666; margin: 0;">
+                    <i class="bi bi-info-circle"></i> Baseado no seu histórico de leitura e favoritos, recomendamos os seguintes materiais:
+                </p>
+            </div>
+            
+            <div class="grid-recomendacoes">
+                <!-- Card 1 -->
+                <div class="card-recomendacao">
+                    <div class="capa-material"><i class="bi bi-book-fill"></i></div>
+                    <h4 class="titulo-material">Design Patterns</h4>
+                    <p class="autor-material">Gang of Four</p>
+                    <div>
+                        <span class="categoria-badge">Programação</span>
+                        <span class="categoria-badge">Padrões</span>
+                    </div>
+                    <p style="color: #666666; font-size: 0.9rem; margin-top: 1rem;">
+                        Semelhante a "Clean Code" que você leu. Explora 23 padrões de design essenciais.
+                    </p>
+                    <button class="btn-acao"><i class="bi bi-eye"></i> Ver Detalhes</button>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="card-recomendacao">
+                    <div class="capa-material"><i class="bi bi-book-fill"></i></div>
+                    <h4 class="titulo-material">Refactoring</h4>
+                    <p class="autor-material">Martin Fowler</p>
+                    <div>
+                        <span class="categoria-badge">Programação</span>
+                        <span class="categoria-badge">Qualidade</span>
+                    </div>
+                    <p style="color: #666666; font-size: 0.9rem; margin-top: 1rem;">
+                        Complementa bem seus estudos sobre código limpo. Técnicas práticas de refatoração.
+                    </p>
+                    <button class="btn-acao"><i class="bi bi-eye"></i> Ver Detalhes</button>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="card-recomendacao">
+                    <div class="capa-material"><i class="bi bi-book-fill"></i></div>
+                    <h4 class="titulo-material">The Pragmatic Programmer</h4>
+                    <p class="autor-material">Hunt & Thomas</p>
+                    <div>
+                        <span class="categoria-badge">Programação</span>
+                        <span class="categoria-badge">Desenvolvimento</span>
+                    </div>
+                    <p style="color: #666666; font-size: 0.9rem; margin-top: 1rem;">
+                        Dicas práticas de programadores experientes. Complementa bem sua formação técnica.
+                    </p>
+                    <button class="btn-acao"><i class="bi bi-eye"></i> Ver Detalhes</button>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="card-recomendacao">
+                    <div class="capa-material"><i class="bi bi-book-fill"></i></div>
+                    <h4 class="titulo-material">Code Complete</h4>
+                    <p class="autor-material">Steve McConnell</p>
+                    <div>
+                        <span class="categoria-badge">Programação</span>
+                        <span class="categoria-badge">Construção</span>
+                    </div>
+                    <p style="color: #666666; font-size: 0.9rem; margin-top: 1rem;">
+                        Guia completo sobre construção de software. Aprofunda conceitos de código limpo.
+                    </p>
+                    <button class="btn-acao"><i class="bi bi-eye"></i> Ver Detalhes</button>
+                </div>
+                
+                <!-- Card 5 -->
+                <div class="card-recomendacao">
+                    <div class="capa-material"><i class="bi bi-book-fill"></i></div>
+                    <h4 class="titulo-material">The Mythical Man-Month</h4>
+                    <p class="autor-material">Frederick P. Brooks Jr.</p>
+                    <div>
+                        <span class="categoria-badge">Gerenciamento</span>
+                        <span class="categoria-badge">Projetos</span>
+                    </div>
+                    <p style="color: #666666; font-size: 0.9rem; margin-top: 1rem;">
+                        Clássico sobre gerenciamento de projetos de software. Essencial para líderes técnicos.
+                    </p>
+                    <button class="btn-acao"><i class="bi bi-eye"></i> Ver Detalhes</button>
+                </div>
+                
+                <!-- Card 6 -->
+                <div class="card-recomendacao">
+                    <div class="capa-material"><i class="bi bi-book-fill"></i></div>
+                    <h4 class="titulo-material">Working Effectively with Legacy Code</h4>
+                    <p class="autor-material">Michael Feathers</p>
+                    <div>
+                        <span class="categoria-badge">Programação</span>
+                        <span class="categoria-badge">Manutenção</span>
+                    </div>
+                    <p style="color: #666666; font-size: 0.9rem; margin-top: 1rem;">
+                        Estratégias para melhorar código existente. Prático e aplicável ao dia a dia.
+                    </p>
+                    <button class="btn-acao"><i class="bi bi-eye"></i> Ver Detalhes</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const sidebar = document.getElementById('sidebar');
+        if (sidebarToggle) {
+            sidebarToggle.addEventListener('click', function() {
+                sidebar.classList.toggle('show');
+            });
+        }
+    </script>
+</body>
+</html>
